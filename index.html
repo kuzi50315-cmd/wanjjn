@@ -2,1130 +2,641 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>浙江建设职业技术学院 - 新生入学指南</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>学生家庭生活简易调查问卷</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --bg-primary: #0a0a0a;
-            --bg-secondary: #111111;
-            --bg-card: #161616;
-            --text-primary: #ffffff;
-            --text-secondary: #888888;
-            --accent: #c9a962;
-            --accent-light: #e8d5a3;
-            --border: #2a2a2a;
+            --primary: #5B8FF9;
+            --secondary: #61DDAA;
+            --warm: #F6BD16;
+            --soft: #FF8F66;
+            --bg: #F5F7FA;
+            --card: #FFFFFF;
+            --text: #333333;
+            --light-text: #666666;
+            --border: #E8EEF5;
         }
-
         body {
-            font-family: 'Noto Sans SC', sans-serif;
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.8;
-            overflow-x: hidden;
-        }
-
-        .hero {
+            font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
+            padding: 15px;
+        }
+        .header {
             text-align: center;
-            position: relative;
-            background: linear-gradient(135deg, var(--bg-primary) 0%, #1a1a2e 50%, var(--bg-primary) 100%);
+            padding: 20px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(91, 143, 249, 0.3);
         }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(ellipse at center, rgba(201, 169, 98, 0.03) 0%, transparent 70%);
-            pointer-events: none;
+        .header h1 {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
         }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            padding: 2rem;
+        .header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 12px;
         }
-
-        .hero-badge {
-            display: inline-block;
-            padding: 0.5rem 1.5rem;
-            border: 1px solid var(--accent);
-            color: var(--accent);
-            font-size: 0.75rem;
-            letter-spacing: 0.3em;
-            text-transform: uppercase;
-            margin-bottom: 2rem;
+        .notice {
+            background: #FFF7E6;
+            border-left: 4px solid var(--warm);
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
         }
-
-        .hero h1 {
-            font-size: clamp(2rem, 5vw, 4rem);
-            font-weight: 300;
-            letter-spacing: 0.1em;
-            margin-bottom: 1rem;
+        .notice p {
+            color: #8B6914;
+            font-size: 12px;
+            line-height: 1.5;
         }
-
-        .hero h1 span {
-            color: var(--accent);
-            font-weight: 500;
-        }
-
-        .hero-subtitle {
-            font-size: 1rem;
-            color: var(--text-secondary);
-            font-weight: 300;
-            letter-spacing: 0.2em;
-        }
-
-        .scroll-indicator {
-            position: absolute;
-            bottom: 3rem;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--text-secondary);
-            font-size: 0.75rem;
-            letter-spacing: 0.2em;
-            animation: float 2s ease-in-out infinite;
-        }
-
-        .scroll-indicator::after {
-            content: '';
-            width: 1px;
-            height: 40px;
-            background: linear-gradient(to bottom, var(--accent), transparent);
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateX(-50%) translateY(0); }
-            50% { transform: translateX(-50%) translateY(10px); }
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        section {
-            padding: 6rem 0;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .section-number {
-            font-size: 0.75rem;
-            color: var(--accent);
-            letter-spacing: 0.3em;
-            margin-bottom: 1rem;
-        }
-
-        .section-title {
-            font-size: clamp(1.5rem, 3vw, 2.5rem);
-            font-weight: 300;
-            letter-spacing: 0.1em;
-        }
-
-        .section-line {
-            width: 60px;
-            height: 1px;
-            background: var(--accent);
-            margin: 2rem auto 0;
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .info-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 2.5rem;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.4s ease;
-        }
-
-        .info-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--accent), transparent);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-
-        .info-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-5px);
-        }
-
-        .info-card:hover::before {
-            opacity: 1;
-        }
-
-        .card-icon {
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-            opacity: 0.8;
-        }
-
-        .card-title {
-            font-size: 1.25rem;
-            font-weight: 400;
-            margin-bottom: 1rem;
-            letter-spacing: 0.05em;
-        }
-
-        .card-content {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            line-height: 1.9;
-        }
-
-        .card-content p {
-            margin-bottom: 0.5rem;
-        }
-
-        .highlight {
-            color: var(--accent);
-        }
-
-        .campus-section {
-            background: var(--bg-secondary);
-        }
-
-        .campus-tabs {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin-bottom: 3rem;
-            flex-wrap: wrap;
-        }
-
-        .campus-tab {
-            padding: 1rem 2.5rem;
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
-            font-family: inherit;
-            font-size: 0.9rem;
-            letter-spacing: 0.1em;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .campus-tab:hover {
-            border-color: var(--text-secondary);
-            color: var(--text-primary);
-        }
-
-        .campus-tab.active {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: var(--bg-primary);
-        }
-
-        .campus-content {
-            display: none;
-        }
-
-        .campus-content.active {
-            display: block;
-            animation: fadeIn 0.5s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .campus-detail {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: start;
-        }
-
-        @media (max-width: 768px) {
-            .campus-detail {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .campus-info h3 {
-            font-size: 1.5rem;
-            font-weight: 400;
-            margin-bottom: 1.5rem;
-            letter-spacing: 0.05em;
-        }
-
-        .campus-info p {
-            color: var(--text-secondary);
-            margin-bottom: 1rem;
-            line-height: 2;
-        }
-
-        .campus-features {
-            margin-top: 2rem;
-        }
-
-        .feature-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-            margin-bottom: 1rem;
-            padding: 1rem;
-            background: var(--bg-card);
-            border-left: 2px solid var(--accent);
-        }
-
-        .feature-item span {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        .tips-section {
-            background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-        }
-
-        .tips-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .tip-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 1.5rem;
-            padding: 1.5rem;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            transition: all 0.3s ease;
-        }
-
-        .tip-item:hover {
-            border-color: rgba(201, 169, 98, 0.3);
-        }
-
-        .tip-number {
-            font-size: 2rem;
-            font-weight: 300;
-            color: var(--accent);
-            line-height: 1;
-        }
-
-        .tip-text {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        .tip-text strong {
-            display: block;
-            color: var(--text-primary);
-            margin-bottom: 0.5rem;
-            font-weight: 400;
-        }
-
-        .contact-section {
-            text-align: center;
-            padding-bottom: 8rem;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .contact-item {
-            padding: 2rem;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-        }
-
-        .contact-item h4 {
-            font-size: 0.75rem;
-            color: var(--accent);
-            letter-spacing: 0.2em;
-            margin-bottom: 1rem;
-            font-weight: 400;
-        }
-
-        .contact-item p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        footer {
-            text-align: center;
-            padding: 3rem 2rem;
-            border-top: 1px solid var(--border);
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-            letter-spacing: 0.1em;
-        }
-
-        footer a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        .survey-section {
-            background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
-            padding: 6rem 0;
-        }
-
-        .survey-desc {
-            text-align: center;
-            color: var(--text-secondary);
-            margin-top: 1.5rem;
-            font-size: 0.9rem;
-        }
-
-        .survey-container {
-            max-width: 700px;
-            margin: 0 auto;
-            padding: 0 1rem;
-        }
-
-        .survey-progress {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            margin-bottom: 3rem;
-        }
-
-        .progress-bar {
-            flex: 1;
-            height: 2px;
-            background: var(--border);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: var(--accent);
-            width: 0%;
-            transition: width 0.4s ease;
-        }
-
-        .progress-text {
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            letter-spacing: 0.1em;
-            min-width: 60px;
-        }
-
         .question-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 3rem;
-            margin-bottom: 2rem;
+            background: var(--card);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
         }
-
+        .question-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
         .question-number {
-            font-size: 0.75rem;
-            color: var(--accent);
-            letter-spacing: 0.3em;
-            margin-bottom: 1rem;
-        }
-
-        .question-title {
-            font-size: 1.25rem;
-            font-weight: 400;
-            margin-bottom: 2rem;
-            line-height: 1.6;
-        }
-
-        .options-container {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-
-        .option-item {
-            padding: 1rem 1.5rem;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 0.95rem;
-        }
-
-        .option-item:hover {
-            border-color: var(--accent);
-            color: var(--text-primary);
-        }
-
-        .option-item.selected {
-            background: rgba(201, 169, 98, 0.1);
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        .survey-nav {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-        }
-
-        .nav-btn {
-            padding: 1rem 2.5rem;
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
-            font-family: inherit;
-            font-size: 0.9rem;
-            letter-spacing: 0.1em;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .nav-btn:hover:not(:disabled) {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        .nav-btn:disabled {
-            opacity: 0.3;
-            cursor: not-allowed;
-        }
-
-        .nav-btn.next-btn:hover:not(:disabled),
-        .nav-btn.submit-btn:hover {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: var(--bg-primary);
-        }
-
-        .survey-result {
-            text-align: center;
-            padding: 3rem;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-        }
-
-        .result-icon {
-            width: 60px;
-            height: 60px;
-            border: 2px solid var(--accent);
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 1.5rem;
-            font-size: 1.5rem;
-            color: var(--accent);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            margin-right: 10px;
         }
-
-        .survey-result h3 {
-            font-size: 1.5rem;
-            font-weight: 400;
-            margin-bottom: 1rem;
+        .question-text {
+            font-size: 15px;
+            color: var(--text);
+            font-weight: 500;
+            line-height: 1.5;
         }
-
-        .survey-result > p {
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
+        .options {
+            display: grid;
+            gap: 10px;
         }
-
-        .result-summary {
-            text-align: left;
-            max-height: 300px;
-            overflow-y: auto;
-            margin-bottom: 2rem;
-            padding-right: 0.5rem;
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 15px;
+            background: var(--bg);
+            border-radius: 10px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
         }
-
-        .result-summary::-webkit-scrollbar {
-            width: 4px;
+        .option-item.selected {
+            border-color: var(--primary);
+            background: #E8F4FD;
         }
-
-        .result-summary::-webkit-scrollbar-track {
-            background: var(--bg-secondary);
+        .option-item:hover {
+            background: #EEF5FF;
         }
-
-        .result-summary::-webkit-scrollbar-thumb {
-            background: var(--accent);
+        .option-letter {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #E8EEF5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--light-text);
+            margin-right: 12px;
+            transition: all 0.3s;
         }
-
-        .summary-item {
-            padding: 1rem;
-            background: var(--bg-secondary);
-            margin-bottom: 0.75rem;
-            border-left: 2px solid var(--accent);
+        .option-item.selected .option-letter {
+            background: var(--primary);
+            color: #fff;
         }
-
-        .summary-q {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            margin-bottom: 0.5rem;
+        .option-text {
+            font-size: 14px;
+            color: var(--text);
+            flex: 1;
         }
-
-        .summary-a {
-            color: var(--accent);
-            font-size: 0.95rem;
+        .text-area-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
         }
-
-        .restart-btn {
-            background: transparent;
-            border: 1px solid var(--accent);
-            color: var(--accent);
+        .text-area-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
         }
-
-        .restart-btn:hover {
-            background: var(--accent);
-            color: var(--bg-primary);
+        .text-area-number {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--soft) 0%, var(--warm) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            margin-right: 10px;
         }
-
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease;
+        .text-area-text {
+            font-size: 15px;
+            color: var(--text);
+            font-weight: 500;
         }
-
-        .fade-in.visible {
-            opacity: 1;
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: none;
+            background: var(--bg);
+            color: var(--text);
+            transition: all 0.3s;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+        }
+        textarea::placeholder {
+            color: #BBBBBB;
+        }
+        .progress-bar {
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 3px;
+            transition: width 0.5s;
+        }
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: var(--light-text);
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(91, 143, 249, 0.4);
+            transition: all 0.3s;
+            margin-bottom: 30px;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(91, 143, 249, 0.5);
+        }
+        .submit-btn:active {
             transform: translateY(0);
+        }
+        .submit-btn:disabled {
+            background: #CCCCCC;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .success-content {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            max-width: 320px;
+            width: 100%;
+        }
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--secondary) 0%, #5CD85A 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+        }
+        .success-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+        .success-desc {
+            font-size: 14px;
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+        @media (min-width: 768px) {
+            body {
+                max-width: 500px;
+                margin: 0 auto;
+            }
         }
     </style>
 </head>
 <body>
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-badge">2024 新生入学指南</div>
-            <h1>浙江建设<span>职业技术学院</span></h1>
-            <p class="hero-subtitle">Zhejiang College of Construction</p>
-        </div>
-        <div class="scroll-indicator">SCROLL</div>
-    </section>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-info">
+        <span id="currentProgress">1/13</span>
+        <span>温馨填写</span>
+    </div>
 
-    <section class="container">
-        <div class="section-header fade-in">
-            <div class="section-number">01</div>
-            <h2 class="section-title">学校概况</h2>
-            <div class="section-line"></div>
+    <div class="header">
+        <h1>学生家庭生活简易调查问卷</h1>
+        <p>感谢您抽出时间参与本次调查</p>
+    </div>
+
+    <div class="notice">
+        <p>📋 调查目的：了解学生家庭生活状况，分析家庭环境对学生成长的影响，为学校开展家庭教育指导提供参考依据。本次调查仅用作学校课程实践作业，无其他用途，请放心填写。</p>
+    </div>
+
+    <div class="text-area-card">
+        <div class="text-area-header">
+            <span class="text-area-number">1</span>
+            <span class="text-area-text">您孩子的姓名：</span>
         </div>
-        <div class="info-grid">
-            <div class="info-card fade-in">
-                <div class="card-icon">◈</div>
-                <h3 class="card-title">学校性质</h3>
-                <div class="card-content">
-                    <p>浙江省唯一一所<span class="highlight">公办建设类</span>全日制高等职业院校</p>
-                    <p>浙江省住房和城乡建设厅直属</p>
-                    <p>国家"双高计划"高水平专业群（A档）院校</p>
-                </div>
+        <input type="text" id="q0" placeholder="请输入孩子姓名" style="width:100%;height:48px;padding:12px 15px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;background:var(--bg);color:var(--text);transition:all 0.3s;outline:none;" />
+    </div>
+
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-number">11</span>
+            <span class="question-text">您平时更喜欢哪种风格的物品？</span>
+        </div>
+        <div class="options">
+            <div class="option-item" data-question="q1" data-option="A">
+                <span class="option-letter">A</span>
+                <span class="option-text">简约素雅</span>
             </div>
-            <div class="info-card fade-in">
-                <div class="card-icon">◈</div>
-                <h3 class="card-title">办学历史</h3>
-                <div class="card-content">
-                    <p>前身：<span class="highlight">1958年</span> 浙江省建筑工业学校</p>
-                    <p>2002年 正式成立职业技术学院</p>
-                    <p><span class="highlight">67年</span> 建设领域办学历史</p>
-                </div>
+            <div class="option-item" data-question="q1" data-option="B">
+                <span class="option-letter">B</span>
+                <span class="option-text">温柔精致</span>
             </div>
-            <div class="info-card fade-in">
-                <div class="card-icon">◈</div>
-                <h3 class="card-title">办学规模</h3>
-                <div class="card-content">
-                    <p>校区：<span class="highlight">杭州萧山</span> + <span class="highlight">绍兴上虞</span></p>
-                    <p>占地面积：1030余亩</p>
-                    <p>全日制在校生：约13,500名</p>
-                    <p>开设专业：28个专科 + 3个本科</p>
-                </div>
+            <div class="option-item" data-question="q1" data-option="C">
+                <span class="option-letter">C</span>
+                <span class="option-text">大方实用</span>
             </div>
-            <div class="info-card fade-in">
-                <div class="card-icon">◈</div>
-                <h3 class="card-title">就业前景</h3>
-                <div class="card-content">
-                    <p>2024年毕业生去向落实率：<span class="highlight">99.26%</span></p>
-                    <p>对口就业率常年超 <span class="highlight">95%</span></p>
-                    <p>累计输送建设行业人才：6万+</p>
-                </div>
+            <div class="option-item" data-question="q1" data-option="D">
+                <span class="option-letter">D</span>
+                <span class="option-text">时尚洋气</span>
             </div>
         </div>
-    </section>
+    </div>
 
-    <section class="campus-section">
-        <div class="container">
-            <div class="section-header fade-in">
-                <div class="section-number">02</div>
-                <h2 class="section-title">校区介绍</h2>
-                <div class="section-line"></div>
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-number">11</span>
+            <span class="question-text">日常生活中，您最想要的物品类型倾向于？</span>
+        </div>
+        <div class="options">
+            <div class="option-item" data-question="q2" data-option="A">
+                <span class="option-letter">A</span>
+                <span class="option-text">养生放松类</span>
             </div>
-            <div class="campus-tabs fade-in">
-                <button class="campus-tab active" data-campus="xiaoshan">杭州萧山校区</button>
-                <button class="campus-tab" data-campus="shangyu">绍兴上虞校区</button>
+            <div class="option-item" data-question="q2" data-option="B">
+                <span class="option-letter">B</span>
+                <span class="option-text">装饰配饰类</span>
             </div>
-            <div class="campus-content active" id="xiaoshan">
-                <div class="campus-detail fade-in">
-                    <div class="campus-info">
-                        <h3>杭州萧山校区</h3>
-                        <p>学校主校区，地处杭州市萧山高教园区学知路151号，交通便利，临近地铁，生活配套完善。</p>
-                        <p>秉承"天人合一"的传统建筑理念，校园景观蕴含丰富的建筑内涵。</p>
-                        <div class="campus-features">
-                            <div class="feature-item">
-                                <span>体育馆为亚运会攀岩训练场，设施先进</span>
-                            </div>
-                            <div class="feature-item">
-                                <span>宿舍以五人间为主，独立卫浴、空调、热水、宽带</span>
-                            </div>
-                            <div class="feature-item">
-                                <span>食堂A级标准，2000余平方米，多种风味餐饮</span>
-                            </div>
-                            <div class="feature-item">
-                                <span>鲁班像雕塑、传统墨斗雕塑等建筑小品颇具特色</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="campus-info">
-                        <h3>主要院系</h3>
-                        <div class="campus-features">
-                            <div class="feature-item">
-                                <span>建筑工程学院 - 建筑工程技术、工程造价等</span>
-                            </div>
-                            <div class="feature-item">
-                                <span>工程造价学院 - 工程造价、建设工程管理等</span>
-                            </div>
-                            <div class="feature-item">
-                                <span>设备工程学院 - 建筑电气、给排水工程技术等</span>
-                            </div>
-                            <div class="feature-item">
-                                <span>国际教育学院 - 中外合作办学项目</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="option-item" data-question="q2" data-option="C">
+                <span class="option-letter">C</span>
+                <span class="option-text">居家实用类</span>
             </div>
-            <div class="campus-content" id="shangyu">
-                <div class="campus-detail fade-in">
-                    <div class="campus-info">
-                        <h3>绍兴上虞校区</h3>
-                        <p>2019年启用的新建校区，位于绍兴市上虞区五星西路111号，是学校拓展办学空间、优化专业布局的重要举措。</p>
-                        <p>校园规划现代，设施先进，侧重新兴专业和产教融合项目，注重数字化、智能化方向的人才培养。</p>
-                        <div class="campus-features">
-                            <div class="feature-item">
-                                <span>位于上虞区城市发展核心区域</span>
-                            </div>
-                            <div class="feature-item">
-                                <span>与地方政府、企业合作紧密，共建产业学院</span>
-                            </div>
-                            <div class="feature-item">
-                                <span>强化实践教学和就业导向</span>
-                            </div>
-                            <div class="feature-item">
-                                <span>校园设施先进，学习环境优越</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="campus-info">
-                        <h3>主要院系</h3>
-                        <div class="campus-features">
-                            <div class="feature-item">
-                                <span>建筑艺术学院 - 建筑设计、建筑装饰工程技术等</span>
-                            </div>
-                            <div class="feature-item">
-                                <span>管理与信息学院 - 物联网应用技术、融媒体技术与运营等</span>
-                            </div>
-                            <div class="feature-item">
-                                <span>智能建造学院 - 智能建造技术、装配式建筑技术等</span>
-                            </div>
-                            <div class="feature-item">
-                                <span>新兴专业聚焦数字化、智能化方向</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="option-item" data-question="q2" data-option="D">
+                <span class="option-letter">D</span>
+                <span class="option-text">美食茶饮类</span>
             </div>
         </div>
-    </section>
+    </div>
 
-    <section class="container">
-        <div class="section-header fade-in">
-            <div class="section-number">03</div>
-            <h2 class="section-title">王牌专业</h2>
-            <div class="section-line"></div>
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-number">11</span>
+            <span class="question-text">您喜欢鲜花或绿植盆栽吗？</span>
         </div>
-        <div class="info-grid">
-            <div class="info-card fade-in">
-                <div class="card-icon">◇</div>
-                <h3 class="card-title">智能建造技术专业群</h3>
-                <div class="card-content">
-                    <p><span class="highlight">国家双高计划A档</span></p>
-                    <p>建筑工程技术、工程造价、装配式建筑技术</p>
-                    <p>行业刚需，国企抢着要</p>
-                </div>
+        <div class="options">
+            <div class="option-item" data-question="q3" data-option="A">
+                <span class="option-letter">A</span>
+                <span class="option-text">很喜欢</span>
             </div>
-            <div class="info-card fade-in">
-                <div class="card-icon">◇</div>
-                <h3 class="card-title">建筑工程技术</h3>
-                <div class="card-content">
-                    <p>全校<span class="highlight">最老牌、就业率最高</span></p>
-                    <p>施工、管理、监理全能</p>
-                    <p>对口就业率常年超95%</p>
-                </div>
+            <div class="option-item" data-question="q3" data-option="B">
+                <span class="option-letter">B</span>
+                <span class="option-text">一般</span>
             </div>
-            <div class="info-card fade-in">
-                <div class="card-icon">◇</div>
-                <h3 class="card-title">工程造价</h3>
-                <div class="card-content">
-                    <p>建设行业<span class="highlight">"金算盘"</span></p>
-                    <p>越老越吃香</p>
-                    <p>考公、进咨询公司、房企都稳</p>
-                </div>
-            </div>
-            <div class="info-card fade-in">
-                <div class="card-icon">◇</div>
-                <h3 class="card-title">定向军士专业</h3>
-                <div class="card-content">
-                    <p>给排水、建筑工程、建筑电气</p>
-                    <p>对口<span class="highlight">火箭军、陆军</span></p>
-                    <p>毕业包分配、有编制</p>
-                </div>
+            <div class="option-item" data-question="q3" data-option="C">
+                <span class="option-letter">C</span>
+                <span class="option-text">不太感兴趣</span>
             </div>
         </div>
-    </section>
+    </div>
 
-    <section class="tips-section">
-        <div class="container">
-            <div class="section-header fade-in">
-                <div class="section-number">04</div>
-                <h2 class="section-title">新生须知</h2>
-                <div class="section-line"></div>
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-number">11</span>
+            <span class="question-text">平时是否经常感觉肩颈酸痛、身体疲惫？</span>
+        </div>
+        <div class="options">
+            <div class="option-item" data-question="q4" data-option="A">
+                <span class="option-letter">A</span>
+                <span class="option-text">经常会</span>
             </div>
-            <div class="tips-list">
-                <div class="tip-item fade-in">
-                    <div class="tip-number">01</div>
-                    <div class="tip-text">
-                        <strong>报到时间</strong>
-                        请关注录取通知书上的具体报到日期，提前规划行程
-                    </div>
-                </div>
-                <div class="tip-item fade-in">
-                    <div class="tip-number">02</div>
-                    <div class="tip-text">
-                        <strong>必备证件</strong>
-                        录取通知书、身份证、户口本复印件、证件照若干
-                    </div>
-                </div>
-                <div class="tip-item fade-in">
-                    <div class="tip-number">03</div>
-                    <div class="tip-text">
-                        <strong>住宿准备</strong>
-                        床上用品可自备或校内购买，宿舍配有空调、热水、宽带
-                    </div>
-                </div>
-                <div class="tip-item fade-in">
-                    <div class="tip-number">04</div>
-                    <div class="tip-text">
-                        <strong>学费缴纳</strong>
-                        按通知书指引通过银行代扣或网上缴费，保留缴费凭证
-                    </div>
-                </div>
-                <div class="tip-item fade-in">
-                    <div class="tip-number">05</div>
-                    <div class="tip-text">
-                        <strong>交通路线</strong>
-                        萧山校区：地铁可达；上虞校区：高铁至绍兴东站后转公交
-                    </div>
-                </div>
-                <div class="tip-item fade-in">
-                    <div class="tip-number">06</div>
-                    <div class="tip-text">
-                        <strong>军训安排</strong>
-                        新生入学后统一参加军训，请准备好防晒用品和舒适运动鞋
-                    </div>
-                </div>
+            <div class="option-item" data-question="q4" data-option="B">
+                <span class="option-letter">B</span>
+                <span class="option-text">偶尔</span>
+            </div>
+            <div class="option-item" data-question="q4" data-option="C">
+                <span class="option-letter">C</span>
+                <span class="option-text">不会</span>
             </div>
         </div>
-    </section>
+    </div>
 
-    <section class="contact-section container">
-        <div class="section-header fade-in">
-            <div class="section-number">05</div>
-            <h2 class="section-title">联系方式</h2>
-            <div class="section-line"></div>
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-number">11</span>
+            <span class="question-text">您对护肤品、护手霜、香薰这类物品接受度？</span>
         </div>
-        <div class="contact-grid fade-in">
-            <div class="contact-item">
-                <h4>萧山校区地址</h4>
-                <p>杭州市萧山高教园区学知路151号</p>
+        <div class="options">
+            <div class="option-item" data-question="q5" data-option="A">
+                <span class="option-letter">A</span>
+                <span class="option-text">很喜欢常用</span>
             </div>
-            <div class="contact-item">
-                <h4>上虞校区地址</h4>
-                <p>绍兴市上虞区五星西路111号</p>
+            <div class="option-item" data-question="q5" data-option="B">
+                <span class="option-letter">B</span>
+                <span class="option-text">偶尔用</span>
             </div>
-            <div class="contact-item">
-                <h4>学校官网</h4>
-                <p>www.zjjs.edu.cn</p>
-            </div>
-            <div class="contact-item">
-                <h4>招生咨询</h4>
-                <p>zjy@zjjs.edu.cn</p>
+            <div class="option-item" data-question="q5" data-option="C">
+                <span class="option-letter">C</span>
+                <span class="option-text">不怎么用</span>
             </div>
         </div>
-    </section>
+    </div>
 
-    <section class="survey-section">
-        <div class="container">
-            <div class="section-header fade-in">
-                <div class="section-number">06</div>
-                <h2 class="section-title">新生问卷调查</h2>
-                <div class="section-line"></div>
-                <p class="survey-desc">帮助我们更好地了解你，为你提供更贴心的入学指导</p>
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-number">11</span>
+            <span class="question-text">收到节日礼物，您更偏爱？</span>
+        </div>
+        <div class="options">
+            <div class="option-item" data-question="q6" data-option="A">
+                <span class="option-letter">A</span>
+                <span class="option-text">实用型</span>
             </div>
-            
-            <div class="survey-container fade-in">
-                <div class="survey-progress">
-                    <div class="progress-bar">
-                        <div class="progress-fill" id="progressFill"></div>
-                    </div>
-                    <span class="progress-text" id="progressText">1 / 15</span>
-                </div>
-
-                <div class="question-card" id="questionCard">
-                    <div class="question-number" id="questionNumber">问题 01</div>
-                    <h3 class="question-title" id="questionTitle"></h3>
-                    <div class="options-container" id="optionsContainer"></div>
-                </div>
-
-                <div class="survey-nav">
-                    <button class="nav-btn prev-btn" id="prevBtn" disabled>上一题</button>
-                    <button class="nav-btn next-btn" id="nextBtn">下一题</button>
-                    <button class="nav-btn submit-btn" id="submitBtn" style="display: none;">查看结果</button>
-                </div>
-
-                <div class="survey-result" id="surveyResult" style="display: none;">
-                    <div class="result-icon">✓</div>
-                    <h3>问卷完成</h3>
-                    <p>感谢你的参与！以下是你的选择概览：</p>
-                    <div class="result-summary" id="resultSummary"></div>
-                    <button class="nav-btn restart-btn" id="restartBtn">重新填写</button>
-                </div>
+            <div class="option-item" data-question="q6" data-option="B">
+                <span class="option-letter">B</span>
+                <span class="option-text">仪式感浪漫型</span>
+            </div>
+            <div class="option-item" data-question="q6" data-option="C">
+                <span class="option-letter">C</span>
+                <span class="option-text">美食甜品型</span>
+            </div>
+            <div class="option-item" data-question="q6" data-option="D">
+                <span class="option-letter">D</span>
+                <span class="option-text">花草绿植型</span>
             </div>
         </div>
-    </section>
+    </div>
 
-    <footer>
-        <p>浙江建设职业技术学院 · 新生入学指南</p>
-        <p style="margin-top: 0.5rem;">官方网站：<a href="https://www.zjjs.edu.cn" target="_blank">www.zjjs.edu.cn</a></p>
-    </footer>
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-number">11</span>
+            <span class="question-text">空闲时您最喜欢的休闲方式？</span>
+        </div>
+        <div class="options">
+            <div class="option-item" data-question="q7" data-option="A">
+                <span class="option-letter">A</span>
+                <span class="option-text">追剧听歌</span>
+            </div>
+            <div class="option-item" data-question="q7" data-option="B">
+                <span class="option-letter">B</span>
+                <span class="option-text">逛街散步</span>
+            </div>
+            <div class="option-item" data-question="q7" data-option="C">
+                <span class="option-letter">C</span>
+                <span class="option-text">居家休息</span>
+            </div>
+            <div class="option-item" data-question="q7" data-option="D">
+                <span class="option-letter">D</span>
+                <span class="option-text">打理家务花草</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-number">11</span>
+            <span class="question-text">平时有没有喝花茶、养生茶的习惯？</span>
+        </div>
+        <div class="options">
+            <div class="option-item" data-question="q8" data-option="A">
+                <span class="option-letter">A</span>
+                <span class="option-text">经常喝</span>
+            </div>
+            <div class="option-item" data-question="q8" data-option="B">
+                <span class="option-letter">B</span>
+                <span class="option-text">偶尔喝</span>
+            </div>
+            <div class="option-item" data-question="q8" data-option="C">
+                <span class="option-letter">C</span>
+                <span class="option-text">从不喝</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-number">11</span>
+            <span class="question-text">日常出门会不会戴手链、项链、丝巾这类饰品？</span>
+        </div>
+        <div class="options">
+            <div class="option-item" data-question="q9" data-option="A">
+                <span class="option-letter">A</span>
+                <span class="option-text">经常戴</span>
+            </div>
+            <div class="option-item" data-question="q9" data-option="B">
+                <span class="option-letter">B</span>
+                <span class="option-text">偶尔戴</span>
+            </div>
+            <div class="option-item" data-question="q9" data-option="C">
+                <span class="option-letter">C</span>
+                <span class="option-text">从不戴</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-number">11</span>
+            <span class="question-text">过节相比礼物，您更看重？</span>
+        </div>
+        <div class="options">
+            <div class="option-item" data-question="q10" data-option="A">
+                <span class="option-letter">A</span>
+                <span class="option-text">贴心小礼物</span>
+            </div>
+            <div class="option-item" data-question="q10" data-option="B">
+                <span class="option-letter">B</span>
+                <span class="option-text">家人陪伴</span>
+            </div>
+            <div class="option-item" data-question="q10" data-option="C">
+                <span class="option-letter">C</span>
+                <span class="option-text">一顿团圆饭</span>
+            </div>
+            <div class="option-item" data-question="q10" data-option="D">
+                <span class="option-letter">D</span>
+                <span class="option-text">简单省心就好</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-area-card">
+        <div class="text-area-header">
+            <span class="text-area-number">14</span>
+            <span class="text-area-text">最近有什么一直想买、但舍不得买的小东西或小物件？</span>
+        </div>
+        <textarea id="q11" placeholder="请输入您的想法..."></textarea>
+    </div>
+
+    <div class="text-area-card">
+        <div class="text-area-header">
+            <span class="text-area-number">14</span>
+            <span class="text-area-text">生活里最想收到什么样的节日小惊喜？</span>
+        </div>
+        <textarea id="q12" placeholder="请输入您的想法..."></textarea>
+    </div>
+
+    <div class="text-area-card">
+        <div class="text-area-header">
+            <span class="text-area-number">14</span>
+            <span class="text-area-text">有什么小爱好、小愿望一直没机会实现？</span>
+        </div>
+        <textarea id="q13" placeholder="请输入您的想法..."></textarea>
+    </div>
+
+    <button class="submit-btn" id="submitBtn" disabled>提交问卷</button>
+
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <div class="success-title">提交成功</div>
+            <div class="success-desc">感谢您的参与！您的回答已成功提交。</div>
+        </div>
+    </div>
 
     <script>
-        document.querySelectorAll('.campus-tab').forEach(tab => {
-            tab.addEventListener('click', () => {
-                document.querySelectorAll('.campus-tab').forEach(t => t.classList.remove('active'));
-                document.querySelectorAll('.campus-content').forEach(c => c.classList.remove('active'));
-                tab.classList.add('active');
-                document.getElementById(tab.dataset.campus).classList.add('active');
+        const answers = {};
+        const totalQuestions = 14;
+        const requiredQuestions = ['q0', 'q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10'];
+
+        document.querySelectorAll('.option-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const question = item.dataset.question;
+                const option = item.dataset.option;
+                
+                document.querySelectorAll(`[data-question="${question}"]`).forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                item.classList.add('selected');
+                answers[question] = option;
+                checkProgress();
             });
         });
 
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
+        document.querySelectorAll('textarea').forEach(textarea => {
+            textarea.addEventListener('input', () => {
+                answers[textarea.id] = textarea.value;
+                checkProgress();
+            });
+        });
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
+        const q0Input = document.getElementById('q0');
+        q0Input.addEventListener('input', () => {
+            answers['q0'] = q0Input.value;
+            checkProgress();
+        });
+
+        function checkProgress() {
+            const answered = Object.keys(answers).filter(key => {
+                if (requiredQuestions.includes(key)) {
+                    return answers[key] && answers[key].length > 0;
                 }
-            });
-        }, observerOptions);
+                return true;
+            }).length;
 
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
-        });
+            const progress = (answered / totalQuestions) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+            document.getElementById('currentProgress').textContent = `${answered}/${totalQuestions}`;
 
-        const questions = [
-            {
-                question: "你为什么选择浙江建设职业技术学院？",
-                options: ["专业实力强，就业前景好", "对建筑行业感兴趣", "家人推荐", "高考分数合适", "学校地理位置优越"]
-            },
-            {
-                question: "你是否有专升本继续深造的意愿？",
-                options: ["非常有意愿，已开始准备", "有意愿，但还在了解中", "暂时没有，先专注于专业学习", "看情况，工作后再考虑", "完全不考虑"]
-            },
-            {
-                question: "你对哪个专业方向最感兴趣？",
-                options: ["建筑工程技术", "工程造价", "建筑设计", "智能建造技术", "建筑电气/给排水", "其他专业"]
-            },
-            {
-                question: "你毕业后最想从事哪类工作？",
-                options: ["施工单位技术管理", "工程造价咨询", "设计院/设计公司", "房地产开发企业", "政府部门/事业单位", "自主创业"]
-            },
-            {
-                question: "你是否了解学校的定向军士培养项目？",
-                options: ["非常了解，已报名意向", "听说过，想了解更多", "完全不了解", "不感兴趣"]
-            },
-            {
-                question: "你对大学生活最大的期待是什么？",
-                options: ["学到专业技能，找到好工作", "参加社团活动，丰富课余生活", "结交志同道合的朋友", "提升学历，继续深造", "培养独立生活能力"]
-            },
-            {
-                question: "你希望在大学期间获得哪些证书？",
-                options: ["建造师/造价师等职业资格证", "计算机等级证书", "英语等级证书", "技能操作证书", "以上都想考取"]
-            },
-            {
-                question: "你是否计划参加学生社团或学生会？",
-                options: ["非常想参加，已了解心仪社团", "有兴趣，入学后再了解", "看时间和精力情况", "不太感兴趣，专注学习"]
-            },
-            {
-                question: "你对学校的住宿条件有什么期待？",
-                options: ["希望有独立卫浴", "希望有空调和热水", "希望网络条件好", "希望室友好相处", "以上都很重要"]
-            },
-            {
-                question: "你更倾向于在哪个校区学习？",
-                options: ["萧山校区（主校区，设施完善）", "上虞校区（新校区，环境现代）", "都可以，服从分配", "还不了解，需要更多信息"]
-            },
-            {
-                question: "你对学校食堂有什么期待？",
-                options: ["菜品丰富，价格实惠", "卫生干净，食品安全", "有特色风味档口", "就餐环境舒适", "以上都很重要"]
-            },
-            {
-                question: "你是否了解学校的校企合作和实习机会？",
-                options: ["非常了解，这是择校原因之一", "听说过，想了解更多", "入学后希望学校多介绍", "暂时不太关注"]
-            },
-            {
-                question: "你对军训有什么态度？",
-                options: ["很期待，锻炼意志品质", "接受，是大学必修课", "有点紧张，但会努力", "希望能轻松一些"]
-            },
-            {
-                question: "你希望学校提供哪些入学指导？",
-                options: ["专业介绍和职业规划", "校园生活指南", "学习方法指导", "心理适应辅导", "以上都需要"]
-            },
-            {
-                question: "你对即将开始的大学生活感觉如何？",
-                options: ["非常期待，充满热情", "有点紧张，但准备好了", "既期待又担忧", "顺其自然，慢慢适应"]
-            }
-        ];
-
-        let currentQuestion = 0;
-        let answers = new Array(questions.length).fill(null);
-
-        const questionCard = document.getElementById('questionCard');
-        const questionNumber = document.getElementById('questionNumber');
-        const questionTitle = document.getElementById('questionTitle');
-        const optionsContainer = document.getElementById('optionsContainer');
-        const progressFill = document.getElementById('progressFill');
-        const progressText = document.getElementById('progressText');
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
-        const submitBtn = document.getElementById('submitBtn');
-        const surveyResult = document.getElementById('surveyResult');
-        const resultSummary = document.getElementById('resultSummary');
-        const restartBtn = document.getElementById('restartBtn');
-
-        function renderQuestion() {
-            const q = questions[currentQuestion];
-            questionNumber.textContent = `问题 ${String(currentQuestion + 1).padStart(2, '0')}`;
-            questionTitle.textContent = q.question;
-            
-            optionsContainer.innerHTML = '';
-            q.options.forEach((option, index) => {
-                const optionEl = document.createElement('div');
-                optionEl.className = 'option-item' + (answers[currentQuestion] === index ? ' selected' : '');
-                optionEl.textContent = option;
-                optionEl.addEventListener('click', () => selectOption(index));
-                optionsContainer.appendChild(optionEl);
-            });
-
-            progressFill.style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
-            progressText.textContent = `${currentQuestion + 1} / ${questions.length}`;
-
-            prevBtn.disabled = currentQuestion === 0;
-            
-            if (currentQuestion === questions.length - 1) {
-                nextBtn.style.display = 'none';
-                submitBtn.style.display = 'inline-block';
-            } else {
-                nextBtn.style.display = 'inline-block';
-                submitBtn.style.display = 'none';
-            }
+            const allRequiredAnswered = requiredQuestions.every(q => answers[q]);
+            document.getElementById('submitBtn').disabled = !allRequiredAnswered;
         }
 
-        function selectOption(index) {
-            answers[currentQuestion] = index;
-            document.querySelectorAll('.option-item').forEach((el, i) => {
-                el.classList.toggle('selected', i === index);
-            });
-        }
+        document.getElementById('submitBtn').addEventListener('click', async () => {
+            const data = {
+                ...answers,
+                submitTime: new Date().toLocaleString('zh-CN'),
+                userId: 'user_' + Date.now()
+            };
 
-        prevBtn.addEventListener('click', () => {
-            if (currentQuestion > 0) {
-                currentQuestion--;
-                renderQuestion();
+            try {
+                let responses = JSON.parse(localStorage.getItem('survey_responses') || '[]');
+                responses.push(data);
+                localStorage.setItem('survey_responses', JSON.stringify(responses));
+
+                document.getElementById('successModal').style.display = 'flex';
+                
+                setTimeout(() => {
+                    document.getElementById('successModal').style.display = 'none';
+                    location.reload();
+                }, 2000);
+            } catch (error) {
+                alert('提交失败，请重试');
             }
         });
-
-        nextBtn.addEventListener('click', () => {
-            if (currentQuestion < questions.length - 1) {
-                currentQuestion++;
-                renderQuestion();
-            }
-        });
-
-        submitBtn.addEventListener('click', () => {
-            questionCard.style.display = 'none';
-            document.querySelector('.survey-nav').style.display = 'none';
-            document.querySelector('.survey-progress').style.display = 'none';
-            surveyResult.style.display = 'block';
-
-            let summaryHTML = '';
-            questions.forEach((q, i) => {
-                if (answers[i] !== null) {
-                    summaryHTML += `
-                        <div class="summary-item">
-                            <div class="summary-q">Q${i + 1}: ${q.question}</div>
-                            <div class="summary-a">${q.options[answers[i]]}</div>
-                        </div>
-                    `;
-                }
-            });
-            resultSummary.innerHTML = summaryHTML;
-        });
-
-        restartBtn.addEventListener('click', () => {
-            currentQuestion = 0;
-            answers = new Array(questions.length).fill(null);
-            questionCard.style.display = 'block';
-            document.querySelector('.survey-nav').style.display = 'flex';
-            document.querySelector('.survey-progress').style.display = 'flex';
-            surveyResult.style.display = 'none';
-            renderQuestion();
-        });
-
-        renderQuestion();
     </script>
 </body>
 </html>
