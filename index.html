@@ -2,641 +2,266 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>学生家庭生活简易调查问卷</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root {
-            --primary: #5B8FF9;
-            --secondary: #61DDAA;
-            --warm: #F6BD16;
-            --soft: #FF8F66;
-            --bg: #F5F7FA;
-            --card: #FFFFFF;
-            --text: #333333;
-            --light-text: #666666;
-            --border: #E8EEF5;
-        }
-        body {
-            font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-            background: var(--bg);
-            min-height: 100vh;
-            padding: 15px;
-        }
-        .header {
-            text-align: center;
-            padding: 20px 0;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            border-radius: 16px;
-            margin-bottom: 15px;
-            box-shadow: 0 4px 15px rgba(91, 143, 249, 0.3);
-        }
-        .header h1 {
-            color: #fff;
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-        .header p {
-            color: rgba(255,255,255,0.9);
-            font-size: 12px;
-        }
-        .notice {
-            background: #FFF7E6;
-            border-left: 4px solid var(--warm);
-            padding: 12px 15px;
-            margin-bottom: 15px;
-            border-radius: 0 8px 8px 0;
-        }
-        .notice p {
-            color: #8B6914;
-            font-size: 12px;
-            line-height: 1.5;
-        }
-        .question-card {
-            background: var(--card);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-        .question-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-        .question-number {
-            width: 28px;
-            height: 28px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 13px;
-            font-weight: 600;
-            margin-right: 10px;
-        }
-        .question-text {
-            font-size: 15px;
-            color: var(--text);
-            font-weight: 500;
-            line-height: 1.5;
-        }
-        .options {
-            display: grid;
-            gap: 10px;
-        }
-        .option-item {
-            display: flex;
-            align-items: center;
-            padding: 14px 15px;
-            background: var(--bg);
-            border-radius: 10px;
-            border: 2px solid transparent;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        .option-item.selected {
-            border-color: var(--primary);
-            background: #E8F4FD;
-        }
-        .option-item:hover {
-            background: #EEF5FF;
-        }
-        .option-letter {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: #E8EEF5;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--light-text);
-            margin-right: 12px;
-            transition: all 0.3s;
-        }
-        .option-item.selected .option-letter {
-            background: var(--primary);
-            color: #fff;
-        }
-        .option-text {
-            font-size: 14px;
-            color: var(--text);
-            flex: 1;
-        }
-        .text-area-card {
-            background: var(--card);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-        .text-area-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-        .text-area-number {
-            width: 28px;
-            height: 28px;
-            background: linear-gradient(135deg, var(--soft) 0%, var(--warm) 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 13px;
-            font-weight: 600;
-            margin-right: 10px;
-        }
-        .text-area-text {
-            font-size: 15px;
-            color: var(--text);
-            font-weight: 500;
-        }
-        textarea {
-            width: 100%;
-            height: 100px;
-            padding: 12px 15px;
-            border: 2px solid var(--border);
-            border-radius: 10px;
-            font-size: 14px;
-            font-family: inherit;
-            resize: none;
-            background: var(--bg);
-            color: var(--text);
-            transition: all 0.3s;
-        }
-        textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-            background: #fff;
-        }
-        textarea::placeholder {
-            color: #BBBBBB;
-        }
-        .progress-bar {
-            height: 6px;
-            background: var(--border);
-            border-radius: 3px;
-            margin-bottom: 15px;
-            overflow: hidden;
-        }
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
-            border-radius: 3px;
-            transition: width 0.5s;
-        }
-        .progress-info {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 15px;
-            font-size: 13px;
-            color: var(--light-text);
-        }
-        .submit-btn {
-            width: 100%;
-            padding: 18px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            border: none;
-            border-radius: 12px;
-            color: #fff;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(91, 143, 249, 0.4);
-            transition: all 0.3s;
-            margin-bottom: 30px;
-        }
-        .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(91, 143, 249, 0.5);
-        }
-        .submit-btn:active {
-            transform: translateY(0);
-        }
-        .submit-btn:disabled {
-            background: #CCCCCC;
-            box-shadow: none;
-            cursor: not-allowed;
-        }
-        .success-modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        .success-content {
-            background: #fff;
-            border-radius: 20px;
-            padding: 40px 30px;
-            text-align: center;
-            max-width: 320px;
-            width: 100%;
-        }
-        .success-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, var(--secondary) 0%, #5CD85A 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-            font-size: 40px;
-        }
-        .success-title {
-            font-size: 20px;
-            font-weight: 600;
-            color: var(--text);
-            margin-bottom: 10px;
-        }
-        .success-desc {
-            font-size: 14px;
-            color: var(--light-text);
-            line-height: 1.6;
-        }
-        @media (min-width: 768px) {
-            body {
-                max-width: 500px;
-                margin: 0 auto;
-            }
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Growth</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="progress-bar">
-        <div class="progress-fill" id="progressFill"></div>
-    </div>
-    <div class="progress-info">
-        <span id="currentProgress">1/13</span>
-        <span>温馨填写</span>
-    </div>
+    <canvas id="particle-canvas"></canvas>
+    <div class="app">
+        <div class="main-container">
+            <header class="header">
+                <div class="header-decoration"></div>
+                <h1>AI Growth</h1>
+                <p class="date" id="current-date"></p>
+                <p class="slogan">记录今天的成长</p>
+            </header>
 
-    <div class="header">
-        <h1>学生家庭生活简易调查问卷</h1>
-        <p>感谢您抽出时间参与本次调查</p>
-    </div>
+            <div class="stats-mini">
+                <span class="streak-icon">🔥</span>
+                <span class="streak-text">连续打卡 <span id="streak-count">0</span> Days</span>
+            </div>
 
-    <div class="notice">
-        <p>📋 调查目的：了解学生家庭生活状况，分析家庭环境对学生成长的影响，为学校开展家庭教育指导提供参考依据。本次调查仅用作学校课程实践作业，无其他用途，请放心填写。</p>
-    </div>
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button class="calendar-nav" id="prev-month">←</button>
+                    <span class="calendar-title" id="calendar-title"></span>
+                    <button class="calendar-nav" id="next-month">→</button>
+                </div>
+                <div class="calendar-weekdays">
+                    <span>日</span>
+                    <span>一</span>
+                    <span>二</span>
+                    <span>三</span>
+                    <span>四</span>
+                    <span>五</span>
+                    <span>六</span>
+                </div>
+                <div class="calendar-grid" id="calendar-grid"></div>
+            </div>
 
-    <div class="text-area-card">
-        <div class="text-area-header">
-            <span class="text-area-number">1</span>
-            <span class="text-area-text">您孩子的姓名：</span>
-        </div>
-        <input type="text" id="q0" placeholder="请输入孩子姓名" style="width:100%;height:48px;padding:12px 15px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;background:var(--bg);color:var(--text);transition:all 0.3s;outline:none;" />
-    </div>
+            <button class="btn-start" id="start-record-btn">
+                <span>+</span> 开始记录
+            </button>
 
-    <div class="question-card">
-        <div class="question-header">
-            <span class="question-number">11</span>
-            <span class="question-text">您平时更喜欢哪种风格的物品？</span>
-        </div>
-        <div class="options">
-            <div class="option-item" data-question="q1" data-option="A">
-                <span class="option-letter">A</span>
-                <span class="option-text">简约素雅</span>
+            <div class="pet-container" id="pet-container">
+                <div class="pet-header">
+                    <span class="pet-name" id="pet-name">汪仔</span>
+                    <span class="pet-level" id="pet-level">Lv.1</span>
+                </div>
+                <div class="pet-display" id="pet-display">
+                    <div class="pet-emoji" id="pet-emoji">🐣</div>
+                    <div class="pet-mood" id="pet-mood"></div>
+                </div>
+                <div class="pet-status">
+                    <div class="exp-bar">
+                        <div class="exp-fill" id="exp-fill"></div>
+                    </div>
+                    <span class="exp-text" id="exp-text">0 / 7 次打卡</span>
+                </div>
+                <div class="pet-actions">
+                    <button class="pet-btn" id="feed-btn">🍖 喂食</button>
+                    <button class="pet-btn" id="play-btn">🎾 玩耍</button>
+                </div>
+                <div class="pet-message" id="pet-message"></div>
             </div>
-            <div class="option-item" data-question="q1" data-option="B">
-                <span class="option-letter">B</span>
-                <span class="option-text">温柔精致</span>
-            </div>
-            <div class="option-item" data-question="q1" data-option="C">
-                <span class="option-letter">C</span>
-                <span class="option-text">大方实用</span>
-            </div>
-            <div class="option-item" data-question="q1" data-option="D">
-                <span class="option-letter">D</span>
-                <span class="option-text">时尚洋气</span>
-            </div>
-        </div>
-    </div>
 
-    <div class="question-card">
-        <div class="question-header">
-            <span class="question-number">11</span>
-            <span class="question-text">日常生活中，您最想要的物品类型倾向于？</span>
-        </div>
-        <div class="options">
-            <div class="option-item" data-question="q2" data-option="A">
-                <span class="option-letter">A</span>
-                <span class="option-text">养生放松类</span>
-            </div>
-            <div class="option-item" data-question="q2" data-option="B">
-                <span class="option-letter">B</span>
-                <span class="option-text">装饰配饰类</span>
-            </div>
-            <div class="option-item" data-question="q2" data-option="C">
-                <span class="option-letter">C</span>
-                <span class="option-text">居家实用类</span>
-            </div>
-            <div class="option-item" data-question="q2" data-option="D">
-                <span class="option-letter">D</span>
-                <span class="option-text">美食茶饮类</span>
-            </div>
-        </div>
-    </div>
+            <div class="divider"></div>
 
-    <div class="question-card">
-        <div class="question-header">
-            <span class="question-number">11</span>
-            <span class="question-text">您喜欢鲜花或绿植盆栽吗？</span>
-        </div>
-        <div class="options">
-            <div class="option-item" data-question="q3" data-option="A">
-                <span class="option-letter">A</span>
-                <span class="option-text">很喜欢</span>
-            </div>
-            <div class="option-item" data-question="q3" data-option="B">
-                <span class="option-letter">B</span>
-                <span class="option-text">一般</span>
-            </div>
-            <div class="option-item" data-question="q3" data-option="C">
-                <span class="option-letter">C</span>
-                <span class="option-text">不太感兴趣</span>
-            </div>
-        </div>
-    </div>
+            <button class="btn-records" id="view-records-btn">
+                成长轨迹 →
+            </button>
 
-    <div class="question-card">
-        <div class="question-header">
-            <span class="question-number">11</span>
-            <span class="question-text">平时是否经常感觉肩颈酸痛、身体疲惫？</span>
-        </div>
-        <div class="options">
-            <div class="option-item" data-question="q4" data-option="A">
-                <span class="option-letter">A</span>
-                <span class="option-text">经常会</span>
-            </div>
-            <div class="option-item" data-question="q4" data-option="B">
-                <span class="option-letter">B</span>
-                <span class="option-text">偶尔</span>
-            </div>
-            <div class="option-item" data-question="q4" data-option="C">
-                <span class="option-letter">C</span>
-                <span class="option-text">不会</span>
-            </div>
-        </div>
-    </div>
+            <button class="btn-stats" id="view-stats-btn">
+                数据 →
+            </button>
 
-    <div class="question-card">
-        <div class="question-header">
-            <span class="question-number">11</span>
-            <span class="question-text">您对护肤品、护手霜、香薰这类物品接受度？</span>
+            <div class="achievements-container" id="achievements-container">
+                <div class="achievements-header">
+                    <span class="achievements-title">🏆 成就</span>
+                    <span class="achievements-count" id="achievements-count">0/8</span>
+                </div>
+                <div class="achievements-grid" id="achievements-grid">
+                    <div class="achievement-badge locked" data-id="first-checkin">
+                        <span class="badge-icon">🌱</span>
+                        <span class="badge-name">初次打卡</span>
+                    </div>
+                    <div class="achievement-badge locked" data-id="week-warrior">
+                        <span class="badge-icon">🔥</span>
+                        <span class="badge-name">连续7天</span>
+                    </div>
+                    <div class="achievement-badge locked" data-id="month-master">
+                        <span class="badge-icon">⭐</span>
+                        <span class="badge-name">连续30天</span>
+                    </div>
+                    <div class="achievement-badge locked" data-id="century">
+                        <span class="badge-icon">💯</span>
+                        <span class="badge-name">打卡100次</span>
+                    </div>
+                    <div class="achievement-badge locked" data-id="fitness-starter">
+                        <span class="badge-icon">💪</span>
+                        <span class="badge-name">健身达人</span>
+                    </div>
+                    <div class="achievement-badge locked" data-id="english-master">
+                        <span class="badge-icon">📚</span>
+                        <span class="badge-name">英语达人</span>
+                    </div>
+                    <div class="achievement-badge locked" data-id="ai-explorer">
+                        <span class="badge-icon">🤖</span>
+                        <span class="badge-name">AI探索者</span>
+                    </div>
+                    <div class="achievement-badge locked" data-id="all-rounder">
+                        <span class="badge-icon">🎯</span>
+                        <span class="badge-name">全能选手</span>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="options">
-            <div class="option-item" data-question="q5" data-option="A">
-                <span class="option-letter">A</span>
-                <span class="option-text">很喜欢常用</span>
-            </div>
-            <div class="option-item" data-question="q5" data-option="B">
-                <span class="option-letter">B</span>
-                <span class="option-text">偶尔用</span>
-            </div>
-            <div class="option-item" data-question="q5" data-option="C">
-                <span class="option-letter">C</span>
-                <span class="option-text">不怎么用</span>
-            </div>
-        </div>
-    </div>
 
-    <div class="question-card">
-        <div class="question-header">
-            <span class="question-number">11</span>
-            <span class="question-text">收到节日礼物，您更偏爱？</span>
-        </div>
-        <div class="options">
-            <div class="option-item" data-question="q6" data-option="A">
-                <span class="option-letter">A</span>
-                <span class="option-text">实用型</span>
-            </div>
-            <div class="option-item" data-question="q6" data-option="B">
-                <span class="option-letter">B</span>
-                <span class="option-text">仪式感浪漫型</span>
-            </div>
-            <div class="option-item" data-question="q6" data-option="C">
-                <span class="option-letter">C</span>
-                <span class="option-text">美食甜品型</span>
-            </div>
-            <div class="option-item" data-question="q6" data-option="D">
-                <span class="option-letter">D</span>
-                <span class="option-text">花草绿植型</span>
-            </div>
-        </div>
-    </div>
+        <div class="modal-overlay" id="record-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>新建记录</h2>
+                    <button class="modal-close" id="close-record-modal">×</button>
+                </div>
+                <form id="record-form">
+                    <div class="form-group">
+                        <label for="record-category">分类</label>
+                        <select id="record-category" required>
+                            <optgroup label="健身">
+                                <option value="练胸">练胸</option>
+                                <option value="练背">练背</option>
+                                <option value="练肩">练肩</option>
+                                <option value="练腿">练腿</option>
+                                <option value="腹肌">腹肌</option>
+                                <option value="健身-其他">其他</option>
+                            </optgroup>
+                            <optgroup label="英语">
+                                <option value="背单词">背单词</option>
+                                <option value="口语交流">口语交流</option>
+                                <option value="听力训练">听力训练</option>
+                                <option value="阅读理解">阅读理解</option>
+                                <option value="写作练习">写作练习</option>
+                                <option value="英语-其他">其他</option>
+                            </optgroup>
+                            <optgroup label="AI">
+                                <option value="AI基础">AI基础</option>
+                                <option value="Prompt工程">Prompt工程</option>
+                                <option value="AI工具">AI工具</option>
+                                <option value="AI项目">AI项目</option>
+                                <option value="AI学习">AI学习</option>
+                                <option value="AI-其他">其他</option>
+                            </optgroup>
+                        </select>
+                    </div>
 
-    <div class="question-card">
-        <div class="question-header">
-            <span class="question-number">11</span>
-            <span class="question-text">空闲时您最喜欢的休闲方式？</span>
-        </div>
-        <div class="options">
-            <div class="option-item" data-question="q7" data-option="A">
-                <span class="option-letter">A</span>
-                <span class="option-text">追剧听歌</span>
-            </div>
-            <div class="option-item" data-question="q7" data-option="B">
-                <span class="option-letter">B</span>
-                <span class="option-text">逛街散步</span>
-            </div>
-            <div class="option-item" data-question="q7" data-option="C">
-                <span class="option-letter">C</span>
-                <span class="option-text">居家休息</span>
-            </div>
-            <div class="option-item" data-question="q7" data-option="D">
-                <span class="option-letter">D</span>
-                <span class="option-text">打理家务花草</span>
-            </div>
-        </div>
-    </div>
+                    <div class="form-group">
+                        <label for="record-content">今日内容</label>
+                        <textarea id="record-content" rows="3" placeholder="今天做了什么？" required></textarea>
+                    </div>
 
-    <div class="question-card">
-        <div class="question-header">
-            <span class="question-number">11</span>
-            <span class="question-text">平时有没有喝花茶、养生茶的习惯？</span>
-        </div>
-        <div class="options">
-            <div class="option-item" data-question="q8" data-option="A">
-                <span class="option-letter">A</span>
-                <span class="option-text">经常喝</span>
-            </div>
-            <div class="option-item" data-question="q8" data-option="B">
-                <span class="option-letter">B</span>
-                <span class="option-text">偶尔喝</span>
-            </div>
-            <div class="option-item" data-question="q8" data-option="C">
-                <span class="option-letter">C</span>
-                <span class="option-text">从不喝</span>
-            </div>
-        </div>
-    </div>
+                    <div class="form-group">
+                        <label for="record-result">学习成果</label>
+                        <textarea id="record-result" rows="3" placeholder="产出了什么成果？"></textarea>
+                    </div>
 
-    <div class="question-card">
-        <div class="question-header">
-            <span class="question-number">11</span>
-            <span class="question-text">日常出门会不会戴手链、项链、丝巾这类饰品？</span>
-        </div>
-        <div class="options">
-            <div class="option-item" data-question="q9" data-option="A">
-                <span class="option-letter">A</span>
-                <span class="option-text">经常戴</span>
-            </div>
-            <div class="option-item" data-question="q9" data-option="B">
-                <span class="option-letter">B</span>
-                <span class="option-text">偶尔戴</span>
-            </div>
-            <div class="option-item" data-question="q9" data-option="C">
-                <span class="option-letter">C</span>
-                <span class="option-text">从不戴</span>
-            </div>
-        </div>
-    </div>
+                    <div class="form-group">
+                        <label for="record-reflection">感悟</label>
+                        <textarea id="record-reflection" rows="2" placeholder="有什么收获或思考？"></textarea>
+                    </div>
 
-    <div class="question-card">
-        <div class="question-header">
-            <span class="question-number">11</span>
-            <span class="question-text">过节相比礼物，您更看重？</span>
-        </div>
-        <div class="options">
-            <div class="option-item" data-question="q10" data-option="A">
-                <span class="option-letter">A</span>
-                <span class="option-text">贴心小礼物</span>
-            </div>
-            <div class="option-item" data-question="q10" data-option="B">
-                <span class="option-letter">B</span>
-                <span class="option-text">家人陪伴</span>
-            </div>
-            <div class="option-item" data-question="q10" data-option="C">
-                <span class="option-letter">C</span>
-                <span class="option-text">一顿团圆饭</span>
-            </div>
-            <div class="option-item" data-question="q10" data-option="D">
-                <span class="option-letter">D</span>
-                <span class="option-text">简单省心就好</span>
+                    <button type="submit" class="btn-submit">完成记录</button>
+                </form>
             </div>
         </div>
-    </div>
 
-    <div class="text-area-card">
-        <div class="text-area-header">
-            <span class="text-area-number">14</span>
-            <span class="text-area-text">最近有什么一直想买、但舍不得买的小东西或小物件？</span>
+        <div class="modal-overlay" id="records-modal">
+            <div class="modal-content records-modal">
+                <div class="modal-header">
+                    <h2>成长轨迹</h2>
+                    <button class="modal-close" id="close-records-modal">×</button>
+                </div>
+                <div class="records-list" id="records-list"></div>
+            </div>
         </div>
-        <textarea id="q11" placeholder="请输入您的想法..."></textarea>
-    </div>
 
-    <div class="text-area-card">
-        <div class="text-area-header">
-            <span class="text-area-number">14</span>
-            <span class="text-area-text">生活里最想收到什么样的节日小惊喜？</span>
+        <div class="modal-overlay" id="stats-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>数据</h2>
+                    <button class="modal-close" id="close-stats-modal">×</button>
+                </div>
+                <div class="stats-detail">
+                    <div class="stat-item">
+                        <span class="stat-number" id="total-records">0</span>
+                        <span class="stat-label">总记录数</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="total-streak">0</span>
+                        <span class="stat-label">连续打卡</span>
+                    </div>
+                </div>
+            </div>
         </div>
-        <textarea id="q12" placeholder="请输入您的想法..."></textarea>
-    </div>
 
-    <div class="text-area-card">
-        <div class="text-area-header">
-            <span class="text-area-number">14</span>
-            <span class="text-area-text">有什么小爱好、小愿望一直没机会实现？</span>
-        </div>
-        <textarea id="q13" placeholder="请输入您的想法..."></textarea>
-    </div>
+        <div class="modal-overlay" id="edit-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>编辑记录</h2>
+                    <button class="modal-close" id="close-edit-modal">×</button>
+                </div>
+                <form id="edit-form">
+                    <div class="form-group">
+                        <label for="edit-category">分类</label>
+                        <select id="edit-category" required>
+                            <optgroup label="健身">
+                                <option value="练胸">练胸</option>
+                                <option value="练背">练背</option>
+                                <option value="练肩">练肩</option>
+                                <option value="练腿">练腿</option>
+                                <option value="腹肌">腹肌</option>
+                                <option value="健身-其他">其他</option>
+                            </optgroup>
+                            <optgroup label="英语">
+                                <option value="背单词">背单词</option>
+                                <option value="口语交流">口语交流</option>
+                                <option value="听力训练">听力训练</option>
+                                <option value="阅读理解">阅读理解</option>
+                                <option value="写作练习">写作练习</option>
+                                <option value="英语-其他">其他</option>
+                            </optgroup>
+                            <optgroup label="AI">
+                                <option value="AI基础">AI基础</option>
+                                <option value="Prompt工程">Prompt工程</option>
+                                <option value="AI工具">AI工具</option>
+                                <option value="AI项目">AI项目</option>
+                                <option value="AI学习">AI学习</option>
+                                <option value="AI-其他">其他</option>
+                            </optgroup>
+                        </select>
+                    </div>
 
-    <button class="submit-btn" id="submitBtn" disabled>提交问卷</button>
+                    <div class="form-group">
+                        <label for="edit-content">今日内容</label>
+                        <textarea id="edit-content" rows="3" placeholder="今天做了什么？" required></textarea>
+                    </div>
 
-    <div class="success-modal" id="successModal">
-        <div class="success-content">
-            <div class="success-icon">✓</div>
-            <div class="success-title">提交成功</div>
-            <div class="success-desc">感谢您的参与！您的回答已成功提交。</div>
+                    <div class="form-group">
+                        <label for="edit-result">学习成果</label>
+                        <textarea id="edit-result" rows="3" placeholder="产出了什么成果？"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-reflection">感悟</label>
+                        <textarea id="edit-reflection" rows="2" placeholder="有什么收获或思考？"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">保存修改</button>
+                </form>
+            </div>
         </div>
     </div>
 
-    <script>
-        const answers = {};
-        const totalQuestions = 14;
-        const requiredQuestions = ['q0', 'q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10'];
-
-        document.querySelectorAll('.option-item').forEach(item => {
-            item.addEventListener('click', () => {
-                const question = item.dataset.question;
-                const option = item.dataset.option;
-                
-                document.querySelectorAll(`[data-question="${question}"]`).forEach(opt => {
-                    opt.classList.remove('selected');
-                });
-                
-                item.classList.add('selected');
-                answers[question] = option;
-                checkProgress();
-            });
-        });
-
-        document.querySelectorAll('textarea').forEach(textarea => {
-            textarea.addEventListener('input', () => {
-                answers[textarea.id] = textarea.value;
-                checkProgress();
-            });
-        });
-
-        const q0Input = document.getElementById('q0');
-        q0Input.addEventListener('input', () => {
-            answers['q0'] = q0Input.value;
-            checkProgress();
-        });
-
-        function checkProgress() {
-            const answered = Object.keys(answers).filter(key => {
-                if (requiredQuestions.includes(key)) {
-                    return answers[key] && answers[key].length > 0;
-                }
-                return true;
-            }).length;
-
-            const progress = (answered / totalQuestions) * 100;
-            document.getElementById('progressFill').style.width = `${progress}%`;
-            document.getElementById('currentProgress').textContent = `${answered}/${totalQuestions}`;
-
-            const allRequiredAnswered = requiredQuestions.every(q => answers[q]);
-            document.getElementById('submitBtn').disabled = !allRequiredAnswered;
-        }
-
-        document.getElementById('submitBtn').addEventListener('click', async () => {
-            const data = {
-                ...answers,
-                submitTime: new Date().toLocaleString('zh-CN'),
-                userId: 'user_' + Date.now()
-            };
-
-            try {
-                let responses = JSON.parse(localStorage.getItem('survey_responses') || '[]');
-                responses.push(data);
-                localStorage.setItem('survey_responses', JSON.stringify(responses));
-
-                document.getElementById('successModal').style.display = 'flex';
-                
-                setTimeout(() => {
-                    document.getElementById('successModal').style.display = 'none';
-                    location.reload();
-                }, 2000);
-            } catch (error) {
-                alert('提交失败，请重试');
-            }
-        });
-    </script>
+    <script src="app.js"></script>
 </body>
 </html>
